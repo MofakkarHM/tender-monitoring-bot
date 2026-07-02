@@ -1,0 +1,66 @@
+serial,bank_name,homepage_url,type_flag,tender_link_raw,status,has_link,http_status,url_status,pilot
+,Bangladesh Bank,https://www.bb.org.bd/en/index.php/mediaroom/circular,T,https://www.bb.org.bd/en/index.php/about/tenders,out_of_scope,True,,,False
+1.0,AB Bank PLC,http://www.abbl.com,,https://abbl.com/rfp/,needs_review,True,,,False
+2.0,Agrani Bank PLC,http://www.agranibank.org,T,Agrani Bank Limited,needs_review,False,,,False
+3.0,Al-Arafah Islami Bank PLC - Shariah Based Always (aibl.com.bd),https://www.aibl.com.bd/,T,https://www.aibl.com.bd/tender/,in_scope,True,200.0,live,False
+4.0,Ansar-VDP Unnayan Bank,https://ansarvdpbank.portal.gov.bd/,T,https://ansarvdpbank.portal.gov.bd/site/page/4e4335ab-4f77-4a92-bbc0-d2eb4abb7b8d/Tender-notice-,in_scope,True,,ssl_error,False
+5.0,Bangladesh Commerce Bank Limited,http://bcblbd.com/,T,https://www.bcblbd.com/page/301,in_scope,True,406.0,blocked_bot,False
+6.0,Bangladesh Development Bank PLC,https://bdbl.com.bd/,T,https://bdbl.com.bd/site/view/tenders/Tender-Notice,in_scope,True,,ssl_error,False
+7.0,Bangladesh Krishi Bank,https://www.krishibank.gov.bd/,T,https://www.krishibank.gov.bd/site/view/tenders/-,in_scope,True,,ssl_error,False
+8.0,Bank Al-Falah Limited,http://www.bankalfalah.com,,https://www.bankalfalah.com/bd/important-information,needs_review,True,,,False
+9.0,Bank Asia PLC,http://www.bankasia-bd.com,T,https://www.bankasia-bd.com/home/tender,in_scope,True,200.0,live,False
+10.0,BASIC Bank Limited,http://www.basicbanklimited.com,T,https://www.basicbanklimited.com/en/tenders-page?search=&page=1#gsc.tab=0,in_scope,True,200.0,live,True
+11.0,Bengal Commercial Bank PLC,https://www.bgcb.com.bd/,T,https://www.bgcb.com.bd/e-tender,in_scope,True,200.0,live,False
+12.0,BRAC Bank PLC,http://www.bracbank.com,T,https://bracbank.com/en/page/e-tender,in_scope,True,200.0,live,True
+13.0,Citibank N.A,http://www.citi.com/domain/index.htm,,,needs_review,False,,,False
+14.0,Citizens Bank PLC,https://www.citizensbankbd.com/,T,https://www.citizensbankbd.com/invitation-tender,in_scope,True,200.0,live,False
+15.0,Commercial Bank of Ceylon Limited,http://www.combank.net/bdweb/,,,needs_review,False,,,False
+16.0,Community Bank Bangladesh PLC,http://www.communitybankbd.com,T,https://www.communitybankbd.com/tender/,in_scope,True,200.0,live,False
+17.0,Dhaka Bank PLC,http://dhakabankltd.com,,,needs_review,False,,,False
+18.0,Dutch-Bangla Bank PLC,http://www.dutchbanglabank.com,T,Dutch-Bangla Bank (dutchbanglabank.com),needs_review,False,,,False
+19.0,Eastern Bank PLC,http://www.ebl.com.bd,,Eastern Bank PLC. | Property Sales,needs_review,False,,,False
+20.0,EXIM Bank PLC,http://www.eximbankbd.com,T,https://www.eximbankbd.com/media/advertisement,in_scope,True,200.0,live,False
+21.0,First Security Islami Bank PLC,https://fsibplc.com/,T,https://fsibplc.com/tender.php,in_scope,True,404.0,dead_link,False
+22.0,Global Islami Bank PLC,http://www.globalislamibankbd.com,T,Invitation For Tender | Global Islami Bank (globalislamibankbd.com),needs_review,False,,,False
+23.0,Habib Bank Ltd.,http://globalhbl.com/Bangladesh/,,,needs_review,False,,,False
+24.0,ICB Islamic Bank Ltd.,http://www.icbislamic-bd.com/,T,https://icbislamic-bd.com/tenders/,in_scope,True,200.0,live,False
+25.0,IFIC Bank PLC,http://www.ificbank.com.bd/,T,https://www.ificbank.com.bd/notice,in_scope,True,200.0,live,False
+26.0,Islami Bank Bangladesh PLC,http://www.islamibankbd.com,T,https://www.islamibankbd.com/tender-notice,in_scope,True,200.0,live,False
+27.0,Jamuna Bank PLC,https://jamunabankbd.com/,,Jamuna Bank Ltd. (jamunabankbd.com),needs_review,False,,,False
+28.0,Janata Bank PLC,https://www.jb.com.bd/,T,https://www.jb.com.bd/home/tender,in_scope,True,200.0,live,True
+,Karmashangosthan Bank,http://www.karmasangsthanbank.gov.bd/,,টেন্ডার - কর্মসংস্থান ব্যাংক-,needs_review,False,,,False
+29.0,Meghna Bank PLC,http://www.meghnabank.com.bd,T,Notice Board (meghnabank.com.bd),needs_review,False,,,False
+30.0,Mercantile Bank PLC,http://www.mblbd.com,T,https://mblbd.com/tender,in_scope,True,200.0,live,False
+31.0,Midland Bank PLC,http://www.midlandbankbd.net/,T,tender – Midland Bank Ltd (midlandbankbd.net),needs_review,False,,,False
+32.0,Modhumoti Bank PLC,http://modhumotibankltd.com/,RFQ,RFQ/Tender (modhumotibankltd.com),needs_review,False,,,False
+33.0,Mutual Trust Bank PLC,http://www.mutualtrustbank.com,,,needs_review,False,,,False
+34.0,National Bank PLC,http://www.nblbd.com,T,https://www.nblbd.com/tender-auction,in_scope,True,,ssl_error,False
+35.0,National Bank of Pakistan,http://www.nbp.com.pk,,,needs_review,False,,,False
+36.0,National Credit & Commerce Bank PLC,http://www.nccbank.com.bd,T,https://www.nccbank.com.bd/NccbTender,in_scope,True,,ssl_error,False
+37.0,NRB Bank PLC,http://www.nrbbankbd.com,,,needs_review,False,,,False
+38.0,NRB Commercial Bank PLC,http://www.nrbcommercialbank.com/,T,NRB Commercial Bank Ltd,needs_review,False,,,False
+39.0,One Bank PLC,https://www.onebank.com.bd/,x,,out_of_scope,False,,,False
+40.0,Padma Bank PLC,http://www.padmabankbd.com/,Notice,Padma Bank Limited (padmabankbd.com),needs_review,False,,,False
+,Palli Sanchay Bank,http://www.pallisanchaybank.gov.bd/,,টেন্ডার---দরপত্র-নোটিশ,needs_review,False,,,False
+41.0,Premier Bank PLC,http://www.premierbankltd.com,,https://thepremierbankplc.com/procurement/,needs_review,True,,,False
+42.0,Prime Bank PLC,https://www.primebank.com.bd/,T,https://www.primebank.com.bd/index.php/tenders,in_scope,True,200.0,live,False
+43.0,Probashi Kollyan Bank,https://pkb.gov.bd/,T,https://pkb.gov.bd/site/view/tenders/-,in_scope,True,,ssl_error,False
+44.0,Pubali Bank PLC,http://www.pubalibangla.com,T,https://www.pubalibangla.com/Tender,in_scope,True,403.0,blocked_bot,False
+45.0,Rajshahi Krishi Unnayan Bank,http://www.rakub.org.bd,T,http://www.rakub.org.bd/tender.php,in_scope,True,,ssl_error,False
+46.0,Rupali Bank PLC,https://rupalibank.com.bd/,,https://rupalibank.com.bd/notice_jquery.php?type=18,needs_review,True,,,False
+47.0,Shahjalal Islami Bank PLC,http://www.sjiblbd.com/,T,https://sjiblbd.com/Tender.php,in_scope,True,404.0,dead_link,False
+48.0,Shimanto Bank PLC,https://www.shimantobank.com/,x,,out_of_scope,False,,,False
+49.0,Social Islami Bank PLC,http://www.siblbd.com,T,Social Islami Bank Limited (siblbd.com),needs_review,False,,,False
+50.0,Sonali Bank Limited,http://www.sonalibank.com.bd,T,Sonali Bank Limited,needs_review,False,,,False
+51.0,South Bangla Agriculture & Commerce Bank PLC,http://www.sbacbank.com/,T,https://www.sbacbank.com/procurement,in_scope,True,404.0,dead_link,False
+52.0,Southeast Bank PLC,https://www.southeastbank.com.bd,RFP,https://www.southeastbank.com.bd/?page=request_for_proposal,in_scope,True,200.0,live,False
+53.0,Standard Bank Limited,http://www.standardbankbd.com,T,https://www.standardbankbd.com/FeaturedNews.php?menuName=Products,in_scope,True,200.0,live,False
+54.0,Standard Chartered Bank,http://www.standardchartered.com/bd,x,,out_of_scope,False,,,False
+55.0,State Bank of India,https://bd.statebank/,x,E - SBI - Bangladesh (bd.statebank),out_of_scope,False,,,False
+56.0,The City Bank PLC,https://www.citybankplc.com/home,RFP,https://www.citybankplc.com/eoi,in_scope,True,200.0,live,False
+57.0,The Hong Kong and Shanghai Banking Corporation. Ltd.,http://www.hsbc.com.bd,x,,out_of_scope,False,,,False
+58.0,Trust Bank PLC,https://www.tblbd.com/,,https://www.tblbd.com/tender,needs_review,True,,,False
+59.0,Union Bank PLC,http://www.unionbank.com.bd/,T,https://www.unionbank.com.bd/e-Tender-notice,in_scope,True,,connection_error,False
+60.0,United Commercial Bank Limited,http://www.ucb.com.bd/,,,needs_review,False,,,False
+61.0,Uttara Bank PLC,http://www.uttarabank-bd.com,T,https://www.uttarabank-bd.com/index.php/home/tender,in_scope,True,403.0,blocked_bot,False
+62.0,Woori Bank,http://www.wooribank.com,,,needs_review,False,,,False
