@@ -1,9 +1,17 @@
 import hashlib
+import logging
 import os
+import time
 from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
 from playwright.sync_api import sync_playwright
 from adapters import BANK_ADAPTERS, scrape_bank
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(message)s"
+)
+logger = logging.getLogger(__name__)
 
 load_dotenv()
 
@@ -14,9 +22,11 @@ port = os.environ.get("POSTGRES_PORT", "5432")
 
 engine = create_engine(f"postgresql+psycopg2://{user}:{password}@127.0.0.1:{port}/{db}")
 
+MAX_RETRIES = 3
+BASE_BACKOFF_SECONDS = 2
+
 
 def compute_hash(bank_name, title, link):
-    """Fingerprint a notice so identical (bank, title, link) combos dedupe."""
     raw = f"{bank_name}|{title}|{link}"
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
@@ -31,15 +41,40 @@ def get_bank_id(conn, bank_name):
     return result[0]
 
 
+def scrape_with_retries(page, adapter):
+    """Try scraping a bank up to MAX_RETRIES times, backing off between attempts."""
+    for attempt in range(1, MAX_RETRIES + 1):
+        try:
+            return scrape_bank(page, adapter)
+        except Exception as e:
+            logger.warning(
+                f"{adapter['name']}: attempt {attempt}/{MAX_RETRIES} failed - {e}"
+            )
+            if attempt < MAX_RETRIES:
+                wait = BASE_BACKOFF_SECONDS * attempt  # 2s, then 4s, then 6s...
+                time.sleep(wait)
+    # All retries exhausted - raise so the caller can log it as a full failure.
+    raise RuntimeError(f"{adapter['name']}: all {MAX_RETRIES} attempts failed")
+
+
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True)
     page = browser.new_page()
 
     with engine.connect() as conn:
         for key, adapter in BANK_ADAPTERS.items():
-            notices = scrape_bank(page, adapter)
-            bank_id = get_bank_id(conn, adapter["name"])
+            try:
+                notices = scrape_with_retries(page, adapter)
+                if len(notices) == 0:
+                    logger.warning(
+                        f"{adapter['name']}: 0 notices found - possible layout change, selector may need review"
+                )
+            except Exception as e:
+                # This bank failed entirely after retries - log it and move on.
+                logger.error(f"Skipping {adapter['name']} - {e}")
+                continue
 
+            bank_id = get_bank_id(conn, adapter["name"])
             inserted = 0
             for n in notices:
                 content_hash = compute_hash(n["bank_name"], n["title"], n["link"])
@@ -60,6 +95,6 @@ with sync_playwright() as p:
                     inserted += 1
 
             conn.commit()
-            print(f"{adapter['name']}: {len(notices)} scraped, {inserted} new")
+            logger.info(f"{adapter['name']}: {len(notices)} scraped, {inserted} new")
 
     browser.close()
