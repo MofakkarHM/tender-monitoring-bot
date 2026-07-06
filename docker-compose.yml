@@ -13,6 +13,15 @@ services:
     networks:
       - shared_net
 
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: tender_bot_mailhog
+    ports:
+      - "1025:1025" # SMTP port - code sends mail here
+      - "8025:8025" # Web UI - view captured emails here
+    networks:
+      - shared_net
+
 volumes:
   pgdata:
 
