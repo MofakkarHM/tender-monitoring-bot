@@ -20,7 +20,8 @@ password = os.environ["POSTGRES_PASSWORD"]
 db = os.environ["POSTGRES_DB"]
 port = os.environ.get("POSTGRES_PORT", "5432")
 
-engine = create_engine(f"postgresql+psycopg2://{user}:{password}@127.0.0.1:{port}/{db}")
+host = os.environ.get("POSTGRES_HOST", "127.0.0.1")
+engine = create_engine(f"postgresql+psycopg2://{user}:{password}@{host}:{port}/{db}")
 
 MAX_RETRIES = 3
 BASE_BACKOFF_SECONDS = 2
