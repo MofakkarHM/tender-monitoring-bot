@@ -42,9 +42,10 @@ def get_bank_id(conn, bank_name):
     return result[0]
 
 
-def scrape_with_retries(page, adapter):
-    """Try scraping a bank up to MAX_RETRIES times, backing off between attempts."""
+def scrape_with_retries(browser, adapter):
+    """Try scraping a bank up to MAX_RETRIES times, using a fresh page for each attempt."""
     for attempt in range(1, MAX_RETRIES + 1):
+        page = browser.new_page()
         try:
             return scrape_bank(page, adapter)
         except Exception as e:
@@ -52,20 +53,22 @@ def scrape_with_retries(page, adapter):
                 f"{adapter['name']}: attempt {attempt}/{MAX_RETRIES} failed - {e}"
             )
             if attempt < MAX_RETRIES:
-                wait = BASE_BACKOFF_SECONDS * attempt  # 2s, then 4s, then 6s...
+                wait = BASE_BACKOFF_SECONDS * attempt
                 time.sleep(wait)
-    # All retries exhausted - raise so the caller can log it as a full failure.
+        finally:
+            page.close()
     raise RuntimeError(f"{adapter['name']}: all {MAX_RETRIES} attempts failed")
 
 
 with sync_playwright() as p:
-    browser = p.chromium.launch(headless=True)
-    page = browser.new_page()
+    browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"])
+
+    any_bank_succeeded = False
 
     with engine.connect() as conn:
         for key, adapter in BANK_ADAPTERS.items():
             try:
-                notices = scrape_with_retries(page, adapter)
+                notices = scrape_with_retries(browser, adapter)
                 if len(notices) == 0:
                     logger.warning(
                         f"{adapter['name']}: 0 notices found - possible layout change, selector may need review"
@@ -96,6 +99,11 @@ with sync_playwright() as p:
                     inserted += 1
 
             conn.commit()
+            any_bank_succeeded = True
             logger.info(f"{adapter['name']}: {len(notices)} scraped, {inserted} new")
 
     browser.close()
+
+if not any_bank_succeeded:
+    logger.error("All banks failed - exiting with failure status.")
+    raise SystemExit(1)

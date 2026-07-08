@@ -20,7 +20,7 @@ df_to_load["tender_url"] = None
 df_to_load["is_pilot"] = df["pilot"] if "pilot" in df.columns else False
 
 with engine.connect() as conn:
-    conn.execute(text("TRUNCATE TABLE banks RESTART IDENTITY"))
+    conn.execute(text("TRUNCATE TABLE tender_notices, banks RESTART IDENTITY CASCADE"))
     conn.commit()
 
 df_to_load.to_sql("banks", engine, if_exists="append", index=False)
