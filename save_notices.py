@@ -6,6 +6,7 @@ from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
 from playwright.sync_api import sync_playwright
 from adapters import BANK_ADAPTERS, scrape_bank
+from urllib.parse import urlparse
 
 logging.basicConfig(
     level=logging.INFO,
@@ -26,9 +27,14 @@ engine = create_engine(f"postgresql+psycopg2://{user}:{password}@{host}:{port}/{
 MAX_RETRIES = 3
 BASE_BACKOFF_SECONDS = 2
 
+def normalize_url(url):
+    parsed = urlparse(url)
+    normalized_path = parsed.path.rstrip("/")
+    return f"{parsed.netloc.lower()}{normalized_path}{('?' + parsed.query) if parsed.query else ''}"
 
 def compute_hash(bank_name, title, link):
-    raw = f"{bank_name}|{title}|{link}"
+    normalized_link = normalize_url(link)
+    raw = f"{bank_name}|{title}|{normalized_link}"
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 
