@@ -72,36 +72,37 @@ with sync_playwright() as p:
                 if len(notices) == 0:
                     logger.warning(
                         f"{adapter['name']}: 0 notices found - possible layout change, selector may need review"
-                )
+                    )
+
+                bank_id = get_bank_id(conn, adapter["name"])
+                inserted = 0
+                for n in notices:
+                    content_hash = compute_hash(n["bank_name"], n["title"], n["link"])
+                    result = conn.execute(
+                        text("""
+                            INSERT INTO tender_notices (bank_id, title, source_url, content_hash)
+                            VALUES (:bank_id, :title, :source_url, :content_hash)
+                            ON CONFLICT (content_hash) DO NOTHING
+                        """),
+                        {
+                            "bank_id": bank_id,
+                            "title": n["title"],
+                            "source_url": n["link"],
+                            "content_hash": content_hash,
+                        }
+                    )
+                    if result.rowcount > 0:
+                        inserted += 1
+
+                conn.commit()
+                any_bank_succeeded = True
+                logger.info(f"{adapter['name']}: {len(notices)} scraped, {inserted} new")
+
             except Exception as e:
-                # This bank failed entirely after retries - log it and move on.
                 logger.error(f"Skipping {adapter['name']} - {e}")
+                conn.rollback()
                 continue
-
-            bank_id = get_bank_id(conn, adapter["name"])
-            inserted = 0
-            for n in notices:
-                content_hash = compute_hash(n["bank_name"], n["title"], n["link"])
-                result = conn.execute(
-                    text("""
-                        INSERT INTO tender_notices (bank_id, title, source_url, content_hash)
-                        VALUES (:bank_id, :title, :source_url, :content_hash)
-                        ON CONFLICT (content_hash) DO NOTHING
-                    """),
-                    {
-                        "bank_id": bank_id,
-                        "title": n["title"],
-                        "source_url": n["link"],
-                        "content_hash": content_hash,
-                    }
-                )
-                if result.rowcount > 0:
-                    inserted += 1
-
-            conn.commit()
-            any_bank_succeeded = True
-            logger.info(f"{adapter['name']}: {len(notices)} scraped, {inserted} new")
-
+            
     browser.close()
 
 if not any_bank_succeeded:
