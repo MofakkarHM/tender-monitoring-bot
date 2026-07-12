@@ -1,3 +1,4 @@
+import logging
 import os
 import smtplib
 from email.mime.multipart import MIMEMultipart
@@ -5,6 +6,12 @@ from email.mime.text import MIMEText
 
 from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(message)s"
+)
+logger = logging.getLogger(__name__)
 
 load_dotenv()
 
@@ -26,7 +33,7 @@ def build_email_body(notices):
         lines.append(f"Bank: {n.bank_name}")
         lines.append(f"Title: {n.title}")
         lines.append(f"Link: {n.source_url}")
-        lines.append("")  # blank line between entries
+        lines.append("")
     return "\n".join(lines)
 
 
@@ -41,27 +48,46 @@ def send_email(body, recipient="test@example.com"):
         server.send_message(msg)
 
 
-with engine.connect() as conn:
-    result = conn.execute(
-        text("""
-            SELECT t.id, t.title, t.source_url, b.bank_name
-            FROM tender_notices t
-            JOIN banks b ON t.bank_id = b.id
-            WHERE t.notified = FALSE
-        """)
-    )
-    notices = result.fetchall()
+def main():
+    with engine.connect() as conn:
+        result = conn.execute(
+            text("""
+                SELECT t.id, t.title, t.source_url, b.bank_name
+                FROM tender_notices t
+                JOIN banks b ON t.bank_id = b.id
+                WHERE t.notified = FALSE
+            """)
+        )
+        notices = result.fetchall()
 
-    if not notices:
-        print("No new notices to notify about.")
-    else:
-        body = build_email_body(notices)
-        send_email(body)
+        if not notices:
+            logger.info("No new notices to notify about.")
+            return
 
         ids = [n.id for n in notices]
-        conn.execute(
-            text("UPDATE tender_notices SET notified = TRUE WHERE id = ANY(:ids)"),
-            {"ids": ids}
-        )
-        conn.commit()
-        print(f"Sent notification for {len(notices)} notices, marked as notified.")
+
+        body = build_email_body(notices)
+        send_email(body)
+        logger.info(f"Email sent for {len(notices)} notices (IDs: {ids}).")
+
+        try:
+            conn.execute(
+                text("UPDATE tender_notices SET notified = TRUE WHERE id = ANY(:ids)"),
+                {"ids": ids}
+            )
+            conn.commit()
+            logger.info(f"Marked {len(notices)} notices as notified.")
+        except Exception as e:
+            logger.error(
+                f"Email was sent for notice IDs {ids}, but marking them as "
+                f"notified FAILED - these will be re-sent next run: {e}"
+            )
+            raise
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as e:
+        logger.error(f"send_notifications.py failed: {e}")
+        raise SystemExit(1)
