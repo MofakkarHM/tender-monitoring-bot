@@ -1,6 +1,8 @@
 from playwright.sync_api import sync_playwright
 from urllib.robotparser import RobotFileParser
 from urllib.parse import urlparse
+import logging
+logger = logging.getLogger(__name__)
 
 BANK_ADAPTERS = {
     "brac": {
@@ -35,7 +37,8 @@ def is_allowed_by_robots(url, user_agent="TenderMonitoringBot"):
     parser.set_url(robots_url)
     try:
         parser.read()
-    except Exception:
+    except Exception as e:
+        logger.info(f"Could not fetch/parse robots.txt for {robots_url} - proceeding: {e}")
         return True
 
     return parser.can_fetch(user_agent, url)

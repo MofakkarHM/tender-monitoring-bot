@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timedelta
 from airflow import DAG
 from airflow.providers.standard.operators.bash import BashOperator
 
@@ -14,11 +14,12 @@ with DAG(
     schedule="0 */3 * * *",
     start_date=datetime(2026, 7, 1),
     catchup=False,
+    max_active_runs=1,
     tags=["tender-monitoring"],
 ) as dag:
-
     scrape_and_store = BashOperator(
         task_id="scrape_and_store_notices",
+        execution_timeout=timedelta(hours=2, minutes=30),
         bash_command=(
             "cd /opt/project && "
             "POSTGRES_HOST=tender_bot_postgres "
@@ -26,9 +27,9 @@ with DAG(
             "python save_notices.py"
         ),
     )
-
     send_notifications = BashOperator(
         task_id="send_notifications",
+        execution_timeout=timedelta(minutes=10),
         bash_command=(
             "cd /opt/project && "
             "POSTGRES_HOST=tender_bot_postgres "
@@ -38,5 +39,4 @@ with DAG(
             "python send_notifications.py"
         ),
     )
-
     scrape_and_store >> send_notifications
