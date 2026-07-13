@@ -1,7 +1,7 @@
 from playwright.sync_api import sync_playwright
+from urllib.robotparser import RobotFileParser
+from urllib.parse import urlparse
 
-# Each bank's adapter is just data: the differing details.
-# The shared scraping logic is identical for every bank.
 BANK_ADAPTERS = {
     "brac": {
         "name": "BRAC Bank PLC",
@@ -22,12 +22,31 @@ BANK_ADAPTERS = {
         "url": "https://www.jb.com.bd/home/tender",
         "row_selector": "table#dataTable tbody tr",
         "title_cell_index": 1,
-        "link_cell_index": 4,  
+        "link_cell_index": 4,
     },
 }
 
+
+def is_allowed_by_robots(url, user_agent="TenderMonitoringBot"):
+    parsed = urlparse(url)
+    robots_url = f"{parsed.scheme}://{parsed.netloc}/robots.txt"
+
+    parser = RobotFileParser()
+    parser.set_url(robots_url)
+    try:
+        parser.read()
+    except Exception:
+        return True
+
+    return parser.can_fetch(user_agent, url)
+
 def scrape_bank(page, adapter):
     """Scrape one bank's tender page using its adapter config. Returns a list of dicts."""
+    if not is_allowed_by_robots(adapter["url"]):
+        raise PermissionError(
+            f"robots.txt disallows scraping {adapter['url']} - skipping per site policy."
+        )
+
     page.goto(adapter["url"], timeout=30000)
     page.wait_for_load_state("networkidle")
 
@@ -39,7 +58,6 @@ def scrape_bank(page, adapter):
         row = rows.nth(i)
         cells = row.locator("td")
 
-        # Skip rows that don't have enough cells (e.g. a fake header row) or no link.
         if cells.count() <= adapter["link_cell_index"]:
             continue
 
@@ -58,7 +76,6 @@ def scrape_bank(page, adapter):
 
     return notices
 
-
 if __name__ == "__main__":
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
@@ -68,7 +85,7 @@ if __name__ == "__main__":
             print(f"\n--- {adapter['name']} ---")
             notices = scrape_bank(page, adapter)
             print(f"Found {len(notices)} notices")
-            for n in notices[:3]:  
+            for n in notices[:3]:
                 print(f"  {n['title'][:70]}")
                 print(f"    -> {n['link']}")
 

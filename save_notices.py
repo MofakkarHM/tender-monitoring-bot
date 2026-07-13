@@ -54,6 +54,8 @@ def scrape_with_retries(browser, adapter):
         page = browser.new_page()
         try:
             return scrape_bank(page, adapter)
+        except PermissionError:
+            raise
         except Exception as e:
             logger.warning(
                 f"{adapter['name']}: attempt {attempt}/{MAX_RETRIES} failed - {e}"
