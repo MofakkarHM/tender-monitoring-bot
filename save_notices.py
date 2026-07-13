@@ -26,6 +26,7 @@ engine = create_engine(f"postgresql+psycopg2://{user}:{password}@{host}:{port}/{
 
 MAX_RETRIES = 3
 BASE_BACKOFF_SECONDS = 2
+INTER_BANK_DELAY_SECONDS = 3
 
 def normalize_url(url):
     parsed = urlparse(url)
@@ -109,7 +110,11 @@ with sync_playwright() as p:
             except Exception as e:
                 logger.error(f"Skipping {adapter['name']} - {e}")
                 conn.rollback()
-                continue
+
+            finally:
+                # Be polite to bank servers - pause between banks regardless
+                # of whether this one succeeded or failed.
+                time.sleep(INTER_BANK_DELAY_SECONDS)
             
     browser.close()
 
