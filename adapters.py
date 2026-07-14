@@ -26,6 +26,62 @@ BANK_ADAPTERS = {
         "title_cell_index": 1,
         "link_cell_index": 4,
     },
+    "al_arafah": {
+        "name": "Al-Arafah Islami Bank PLC - Shariah Based Always (aibl.com.bd)",
+        "url": "https://www.aibl.com.bd/tender/",
+        "row_selector": "table tr",
+        "title_cell_index": 1,
+        "link_cell_index": 2,
+    },
+    "ansar_vdp": {
+        "name": "Ansar-VDP Unnayan Bank",
+        "url": "https://ansarvdpbank.portal.gov.bd/site/page/4e4335ab-4f77-4a92-bbc0-d2eb4abb7b8d/Tender-notice-",
+        "row_selector": "table tr",
+        "title_cell_index": 1,
+        "link_cell_index": 1,
+    },
+    "bcbl": {
+        "name": "Bangladesh Commerce Bank Limited",
+        "url": "https://www.bcblbd.com/page/301",
+        "row_selector": "table tr",
+        "title_cell_index": 2,
+        "link_cell_index": 3,
+    },
+    "bank_asia": {
+        "name": "Bank Asia PLC",
+        "url": "https://www.bankasia-bd.com/home/tender",
+        "row_selector": "table tr",
+        "title_cell_index": 1,
+        "link_cell_index": 4,
+    },
+    "bengal_commercial": {
+        "name": "Bengal Commercial Bank PLC",
+        "url": "https://www.bgcb.com.bd/e-tender",
+        "row_selector": "table tr",
+        "title_cell_index": 3,
+        "link_cell_index": 4,
+    },
+    "citizens": {
+        "name": "Citizens Bank PLC",
+        "url": "https://www.citizensbankbd.com/invitation-tender",
+        "row_selector": "table tr",
+        "title_cell_index": 3,
+        "link_cell_index": 4,
+    },
+    "community": {
+        "name": "Community Bank Bangladesh PLC",
+        "url": "https://www.communitybankbd.com/tender/",
+        "row_selector": "table tr",
+        "title_cell_index": 0,
+        "link_cell_index": 4,
+    },
+    "icb_islamic": {
+        "name": "ICB Islamic Bank Ltd.",
+        "url": "https://icbislamic-bd.com/tenders/",
+        "row_selector": "table tr",
+        "title_cell_index": 1,
+        "link_cell_index": 3,
+    },
 }
 
 
@@ -80,6 +136,9 @@ def scrape_bank(page, adapter):
     return notices
 
 if __name__ == "__main__":
+    import sys
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8')
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         page = browser.new_page()
